@@ -1,0 +1,196 @@
+.hero {
+  min-height: min(52rem, 100svh);
+  padding-top: 6.1rem;
+  padding-bottom: clamp(2rem, 6vw, 5rem);
+  display: grid;
+  align-items: center;
+  gap: clamp(1.4rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(4.5rem);
+  opacity: .18;
+  pointer-events: none;
+}
+
+.glow-one {
+  width: clamp(12rem, 40vw, 25rem);
+  height: clamp(12rem, 40vw, 25rem);
+  left: -9rem;
+  top: 7rem;
+  background: var(--secondary);
+}
+
+.glow-two {
+  width: clamp(11rem, 34vw, 22rem);
+  height: clamp(11rem, 34vw, 22rem);
+  right: -8rem;
+  bottom: 4rem;
+  background: var(--accent);
+}
+
+.dot-grid {
+  display: none;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 41rem;
+  margin-inline: auto;
+}
+
+.hero-kicker {
+  margin: 1.1rem 0 0;
+  color: var(--muted);
+  font: 600 clamp(.95rem, 3vw, 1.1rem) var(--font-display);
+}
+
+.role-line {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+  color: var(--muted);
+  font-size: clamp(.92rem, 3vw, 1rem);
+}
+
+.role-line strong {
+  min-height: 2.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.role-line strong i {
+  width: 2px;
+  height: 1.1rem;
+  margin-left: .2rem;
+  background: var(--accent);
+  animation: caret 1s steps(1) infinite;
+}
+
+.hero-text {
+  max-width: 34rem;
+  margin: 1rem 0 1.35rem;
+  color: var(--muted);
+  font-size: clamp(.95rem, 2.7vw, 1.08rem);
+  line-height: 1.72;
+}
+
+.hero-actions {
+  width: 100%;
+  display: grid;
+  gap: .75rem;
+}
+
+.hero-actions .button {
+  width: 100%;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  margin-top: 1.2rem;
+  color: var(--muted);
+}
+
+.socials span {
+  width: 100%;
+  font-size: .68rem;
+  letter-spacing: .13rem;
+  text-transform: uppercase;
+}
+
+.socials a {
+  width: 2.55rem;
+  height: 2.55rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .02);
+  transition: transform .25s var(--ease-out), color .25s var(--ease-out), border-color .25s var(--ease-out), box-shadow .25s var(--ease-out), background .25s var(--ease-out);
+}
+
+.socials a:hover {
+  color: var(--text);
+  border-color: var(--primary);
+  background: rgba(139, 124, 255, .09);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 .8rem 1.5rem rgba(139, 124, 255, .18);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  order: -1;
+}
+
+.portrait-frame {
+  position: relative;
+  width: clamp(11.25rem, 54vw, 13.75rem);
+  aspect-ratio: .78;
+  padding: .5rem;
+  border: 1px solid rgba(139, 124, 255, .34);
+  border-radius: 999px 999px 1.35rem 1.35rem;
+  background: linear-gradient(140deg, rgba(139, 124, 255, .2), rgba(236, 72, 153, .07));
+  box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, .3), 0 0 3rem rgba(139, 124, 255, .13);
+  transition: transform .3s var(--ease-out), border-color .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: -.65rem;
+  z-index: -1;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  opacity: .9;
+}
+
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: .5rem;
+  border-radius: inherit;
+  background: linear-gradient(180deg, transparent 54%, rgba(7, 11, 23, .25));
+  pointer-events: none;
+}
+
+.portrait-frame:hover {
+  transform: translateY(-5px);
+  border-color: rgba(139, 124, 255, .6);
+  box-shadow: 0 1.5rem 3.4rem rgba(0, 0, 0, .32), 0 0 3.5rem rgba(139, 124, 255, .16);
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% center;
+  border-radius: inherit;
+  filter: saturate(.95) contrast(1.03);
+  transition: transform .55s var(--ease-out), filter .55s var(--ease-out);
+}
+
+.portrait-frame:hover img {
+  transform: scale(1.025);
+  filter: saturate(.98) contrast(1.05);
+}
+
+.portrait-tag,
+.scroll-cue {
+  display: none;
+}

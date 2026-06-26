@@ -1,0 +1,60 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity .7s ease var(--delay), transform .7s ease var(--delay);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .48;
+    box-shadow: 0 0 0 .55rem rgba(82, 214, 155, 0);
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(.3rem);
+  }
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bars {
+  to {
+    transform: scaleY(.4);
+    opacity: .35;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
